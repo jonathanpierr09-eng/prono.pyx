@@ -258,6 +258,29 @@ a[aria-label="Contact WhatsApp"]{right:20px !important;bottom:calc(88px + env(sa
 .rf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rf-wa{display:block;text-align:center;text-decoration:none;background:#25D366!important;color:#fff!important;margin:0!important}
 .rf-rw{display:flex;align-items:center;justify-content:space-between;gap:12px}.rf-code{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.5px;color:var(--acc-text);word-break:normal;overflow-wrap:anywhere}.rf-rw>div{min-width:0;flex:1}.rf-act{width:auto!important;flex:none;padding:10px 18px!important}
 .rf-used{font-size:13px;color:var(--muted);font-weight:600}
+
+/* ===== Onglet FIFA (virtuel) ===== */
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--text);border-radius:999px;padding:8px 16px;font:600 14px Barlow,sans-serif;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--ink);box-shadow:0 4px 16px color-mix(in srgb,var(--red) 40%,transparent)}
+.fchip:focus-visible,.fretry:focus-visible,.tabs2 button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.fst{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.fst b{color:var(--win)}.fst .fl{display:inline-flex;align-items:center;gap:6px}
+.fdot{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 0 3px color-mix(in srgb,var(--win) 25%,transparent);animation:hcb 1.4s ease-in-out infinite}
+.fdot.off{background:var(--loss);box-shadow:none;animation:none}
+.fifa .hc-teams{margin:26px 0 18px}
+.fifa .hc-mid .hc-sc{font-size:34px}
+.fifa .hc-b strong{transition:color .3s}
+.fifa .hc-b.fup strong{color:#6fe3a6}.fifa .hc-b.fdn strong{color:#ff8a94}
+.fifa .hc-b.fup.hot strong,.fifa .hc-b.fdn.hot strong{color:var(--ink)}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.fx span{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 6%,transparent);font-size:12px;color:var(--muted);min-width:0}
+.fx span em{font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx span b{font:700 17px/1 "Barlow Condensed",sans-serif;color:var(--text)}
+.fx span.fup b{color:#6fe3a6}.fx span.fdn b{color:#ff8a94}
+.fkind{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,#fff 22%,transparent);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+.fwarn{font-size:12.5px;color:var(--muted);margin:14px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+@media (prefers-reduced-motion:reduce){.fdot{animation:none}}
 </style>
 </head>
 <body>
@@ -279,11 +302,12 @@ var IMG={hero:"data:image/webp;base64,UklGRlrAAABXRUJQVlA4IE7AAACwkQOdASqEA+sBPp
 var ICON={
 accueil:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
 matchs:'<circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 4.5h-5L8 11z"/>',
+fifa:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.6 2.6-1.4 4.2H9.8L8.4 10.1z"/><path d="M12 7.5V3M15.6 10.1l4.2-1.4M14.2 14.3l2.6 3.6M9.8 14.3l-2.6 3.6M8.4 10.1L4.2 8.7"/>',
 direct:'<circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>',
 ia:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>',
 competitions:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
 plus:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'};
-var TABS=[["accueil","Accueil"],["matchs","Matchs"],["direct","Direct"],["ia","PRONO IA"],["competitions","Compétitions"],["plus","Plus"]];
+var TABS=[["accueil","Accueil"],["matchs","Matchs"],["direct","Direct"],["fifa","FIFA"],["ia","PRONO IA"],["competitions","Compétitions"],["plus","Plus"]];
 var MATCHS=[],CURP="";
 function flatBadge(size,glyph,color){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'"><circle cx="12" cy="12" r="11" fill="'+color+'"/>'+glyph+'</svg>'}
 function flatTrophy(size){return flatBadge(size,'<path d="M8 6h8v3a4 4 0 0 1-8 0z" fill="#fff"/><path d="M11 13h2v3h-2z" fill="#fff"/><path d="M9 16h6v2H9z" fill="#fff"/><path d="M8 7H6a2 2 0 0 0 2 3M16 7h2a2 2 0 0 1-2 3" stroke="#fff" stroke-width="1.3" fill="none"/>','var(--gold)')}
@@ -470,7 +494,7 @@ function draw(){var h=location.hash.slice(1),i=h.indexOf("/"),k=i<0?h:h.slice(0,
  document.getElementById("v").innerHTML=(!ST.loaded&&{direct:1,competitions:1,ia:1}[k])?'<h2>Chargement…</h2>'+skel(3):VIEWS[k]();
  if(k=="match")refActive();
  var vv=document.getElementById("v"),an=!window.KEEP&&(ST.lk!==k||ST.lh!==h);
- if(an&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){var OR=["accueil","matchs","direct","competitions","plus"],o=OR.indexOf(k),po=OR.indexOf(ST.lk),dir=k=="match"?"f":(ST.lk=="match"?"b":(ST.lk===undefined||po<0||o<0||o==po?"u":(o>po?"f":"b")));
+ if(an&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){var OR=["accueil","matchs","direct","fifa","competitions","plus"],o=OR.indexOf(k),po=OR.indexOf(ST.lk),dir=k=="match"?"f":(ST.lk=="match"?"b":(ST.lk===undefined||po<0||o<0||o==po?"u":(o>po?"f":"b")));
   vv.className="";void vv.offsetWidth;vv.className="pg-"+dir;
   var rb=document.getElementById("rb");if(rb){rb.className="";void rb.offsetWidth;rb.className="go"}}
  ST.lk=k;ST.lh=h;
@@ -522,6 +546,69 @@ document.addEventListener("click",async function(e){
  if(t.classList.contains("rf-act")){t.disabled=true;t.textContent="…";var r=await SB.rpc("redeem_premium_code",{p_code:t.dataset.code});
   if(r.data&&r.data.ok){await loadState();await loadRef(true)}else{t.disabled=false;t.textContent="Réessayer"}}
 });
+/* ===== Onglet FIFA (virtuel) : flux normalisé, polling 7 s en direct / 15 s sinon ===== */
+var FF={s:"load",games:[],upd:0,f:"",tab:"live",prev:{},t:null,busy:false,e:""};
+function fifaApi(){return window.FIFA_API||(SB_URL+"/functions/v1/fifa-feed")}
+function fe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fo(x){x=+x;return isFinite(x)&&x>0?x.toFixed(2).replace(".",","):"—"}
+function fkind(l){l=String(l||"").toLowerCase();return/rush/.test(l)?"rush":/penalt/.test(l)?"penalty":/3\s*x\s*3/.test(l)?"3x3":/4\s*x\s*4/.test(l)?"4x4":/5\s*x\s*5/.test(l)?"5x5":"fifa"}
+/* accepte le format normalisé (game_id, home, away, is_live, sec, markets[type,cf,p]) ou le brut 1xBet (I, O1/O2, SC, E[T,C,P]) */
+function fifaNorm(g){if(!g||typeof g!=="object")return null;var raw=g.O1!==undefined||g.I!==undefined&&g.home===undefined,sc=g.SC||{},fs=sc.FS||{};
+ var o={id:String(raw?g.I:(g.game_id!=null?g.game_id:g.id)),lid:raw?g.LI:g.league_id,lg:String(raw?(g.L||g.LE||"FIFA"):(g.league||"FIFA")),
+  h:String(raw?(g.O1||g.O1E||"?"):(g.home||"?")),a:String(raw?(g.O2||g.O2E||"?"):(g.away||"?")),
+  live:raw?(sc.TS!=null||fs.S1!=null):!!g.is_live,sec:raw?sc.TS:g.sec,s1:raw?fs.S1:g.s1,s2:raw?fs.S2:g.s2,
+  st:raw?(g.S?g.S*1000:null):(g.start==null?null:(g.start<1e12?g.start*1000:g.start)),
+  l1:/^https:\/\//.test(g.logo1||"")?g.logo1:null,l2:/^https:\/\//.test(g.logo2||"")?g.logo2:null};
+ o.kind=g.kind||fkind(o.lg);
+ var M=(raw?(g.E||[]).map(function(e){return{type:e.T,cf:e.C,p:e.P}}):(g.markets||[]));
+ function one(t){for(var i=0;i<M.length;i++)if(+M[i].type===t&&+M[i].cf>1)return +M[i].cf;return null}
+ var tot=null,ov={},un={};M.forEach(function(m){if(+m.cf>1&&m.p!=null){if(+m.type===9)ov[m.p]=+m.cf;if(+m.type===10)un[m.p]=+m.cf}});
+ Object.keys(ov).forEach(function(p){if(un[p]!=null){var d=Math.abs(ov[p]-un[p]);if(!tot||d<tot.d)tot={d:d,p:p,o:ov[p],u:un[p]}}});
+ o.k={m1:one(1),mx:one(2),m2:one(3),dc:[["1X",one(4)],["12",one(5)],["X2",one(6)]],tot:tot,by:one(180),bn:one(181)};
+ return o.id&&o.id!="undefined"?o:null}
+function fifaLive(g){return g.live}
+function fifaOn(){return location.hash.slice(1).split("/")[0]=="fifa"}
+function fifaRedraw(){if(fifaOn()){window.KEEP=true;draw();window.KEEP=false}}
+function fifaSched(){clearTimeout(FF.t);if(!fifaOn()||document.hidden){FF.t=null;return}
+ FF.t=setTimeout(function(){FF.t=null;if(fifaOn()&&!document.hidden)fifaLoad()},FF.games.some(fifaLive)?7000:15000)}
+function fifaLoad(){if(FF.busy)return;FF.busy=true;var ac=new AbortController(),to=setTimeout(function(){ac.abort()},9000);
+ fetch(fifaApi()+"?sport=fifa",{signal:ac.signal,headers:{apikey:SB_KEY}}).then(function(r){if(!r.ok)throw new Error("http");return r.json()}).then(function(j){
+  if(j&&j.ok===false)throw new Error(j.error||"upstream");
+  var arr=Array.isArray(j)?j:(j.games||j.Value||[]),seen={},L=[];
+  arr.forEach(function(x){var g=fifaNorm(x);if(g&&!seen[g.id]){seen[g.id]=1;L.push(g)}});
+  var np={};L.forEach(function(g){var k=g.k,v={m1:k.m1,mx:k.mx,m2:k.m2,by:k.by,bn:k.bn};k.dc.forEach(function(d){v[d[0]]=d[1]});if(k.tot){v.o=k.tot.o;v.u=k.tot.u}
+   var pv=FF.prev[g.id];g.dir={};if(pv)Object.keys(v).forEach(function(n){if(v[n]!=null&&pv[n]!=null&&v[n]!==pv[n])g.dir[n]=v[n]>pv[n]?"fup":"fdn"});np[g.id]=v});
+  FF.prev=np;FF.games=L;FF.s="ok";FF.upd=Date.now();FF.e=""
+ }).catch(function(e){FF.e=e&&e.name=="AbortError"?"timeout":"upstream";FF.s=FF.games.length?"stale":"err"}).then(function(){clearTimeout(to);FF.busy=false;fifaRedraw();fifaSched()})}
+function fifaClock(g){var s=+g.sec;if(!isFinite(s)||g.sec==null)return"";return String(Math.floor(s/60)).padStart(2,"0")+":"+String(Math.floor(s%60)).padStart(2,"0")}
+function fifaWhen(g){if(!g.st)return"À venir";var d=g.st-Date.now();if(d>0&&d<36e5)return"Dans "+Math.max(1,Math.round(d/6e4))+" min";return new Date(g.st).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
+function fifaCard(g){var k=g.k,od=[k.m1,k.mx,k.m2],lb=[g.h,"Nul",g.a],dn=["m1","mx","m2"],hasO=od.every(function(x){return x});
+ var q=hasO?od.map(function(x){return 1/x}):null,t=q?q[0]+q[1]+q[2]:1,fav=hasO?od.indexOf(Math.min.apply(null,od)):-1,
+  sc=g.live||g.s1!=null,mid=sc?'<b class="hc-sc">'+fe(g.s1==null?0:g.s1)+' - '+fe(g.s2==null?0:g.s2)+'</b><small>'+(g.live?'<span class="hc-live">EN DIRECT'+(fifaClock(g)?" · "+fifaClock(g):"")+'</span>':'Terminé')+'</small>':'<small>'+fifaWhen(g)+'</small><b class="hc-sc">VS</b>',
+  btn=lb.map(function(l,i){var p=q?Math.round(q[i]/t*100):null;return '<span class="hc-b'+(i==fav?" hot":"")+(g.dir[dn[i]]?" "+g.dir[dn[i]]:"")+'"><em>'+fe(l)+'</em><strong>'+fo(od[i])+'</strong><i class="hc-bar"><u style="width:'+(p!=null?Math.max(6,p):0)+'%"></u></i>'+(p!=null?'<s>'+p+' %</s>':'')+'</span>'}).join(""),
+  ex=[];k.dc.forEach(function(d){if(d[1])ex.push('<span class="'+(g.dir[d[0]]||"")+'"><em>'+d[0]+'</em><b>'+fo(d[1])+'</b></span>')});
+ if(k.tot){var p=String(k.tot.p).replace(".",",");ex.push('<span class="'+(g.dir.o||"")+'"><em>Plus '+fe(p)+'</em><b>'+fo(k.tot.o)+'</b></span>','<span class="'+(g.dir.u||"")+'"><em>Moins '+fe(p)+'</em><b>'+fo(k.tot.u)+'</b></span>')}
+ if(k.by)ex.push('<span class="'+(g.dir.by||"")+'"><em>2 équipes marquent</em><b>'+fo(k.by)+'</b></span>');
+ if(k.bn)ex.push('<span class="'+(g.dir.bn||"")+'"><em>Pas les 2</em><b>'+fo(k.bn)+'</b></span>');
+ return '<article class="card hc fifa"><div class="hc-top"><span>'+fe(g.lg)+(g.kind&&g.kind!="fifa"?'<i class="fkind">'+fe(g.kind)+'</i>':'')+'</span><span>'+(g.live?'<b class="hc-live">● LIVE</b>':fifaWhen(g))+'</span></div>'+
+  '<div class="hc-teams"><div class="hc-t">'+tlogo(null,g.l1,g.h)+'<span>'+fe(g.h)+'</span></div><div class="hc-mid">'+mid+'</div><div class="hc-t">'+tlogo(null,g.l2,g.a)+'<span>'+fe(g.a)+'</span></div></div>'+
+  (hasO?'<div class="hc-btns">'+btn+'</div>':'<p class="note" style="margin:0;color:var(--muted)">Cotes indisponibles pour ce match.</p>')+(ex.length?'<div class="fx">'+ex.join("")+'</div>':'')+'</article>'}
+VIEWS.fifa=function(){if(!FF.t&&!FF.busy)setTimeout(fifaLoad,0);
+ var head='<h2 class="iso-title">'+flatBadge(26,'<path d="M12 8l4 3-1.5 4.5h-5L8 11z" fill="#fff"/>','var(--red)')+'<span>FIFA virtuel</span></h2>';
+ if(FF.s=="load")return head+skel(3);
+ if(FF.s=="err")return head+'<div class="card"><b style="font:700 22px \'Barlow Condensed\',sans-serif">Flux FIFA indisponible</b><p class="note" style="margin:6px 0 10px">'+(FF.e=="timeout"?"Le serveur met trop de temps à répondre.":"Le serveur du flux ne répond pas ou n’est pas encore configuré (fonction « fifa-feed »).")+'</p><button class="btn fretry" style="margin:0">Réessayer</button></div>';
+ var live=FF.games.filter(fifaLive),soon=FF.games.filter(function(g){return !g.live}).sort(function(a,b){return(a.st||0)-(b.st||0)}),
+  src=FF.tab=="live"?live:soon,L=[];FF.games.forEach(function(g){if(L.indexOf(g.lg)<0)L.push(g.lg)});L.sort();
+ var src2=FF.f?src.filter(function(g){return g.lg===FF.f}):src;
+ var h=head+'<div class="fst"><span class="fl"><i class="fdot'+(FF.s=="stale"?" off":"")+'"></i>'+(FF.s=="stale"?'Connexion perdue · données de '+new Date(FF.upd).toLocaleTimeString("fr-FR"):'Mis à jour '+new Date(FF.upd).toLocaleTimeString("fr-FR"))+'</span><span>'+(live.length?'<b>'+live.length+' en direct</b>':'Rien en direct')+'</span></div>'+
+  '<div class="tabs2" role="tablist"><button role="tab" data-ft="live" aria-selected="'+(FF.tab=="live")+'">En direct ('+live.length+')</button><button role="tab" data-ft="soon" aria-selected="'+(FF.tab=="soon")+'">À venir ('+soon.length+')</button></div>';
+ if(L.length>1)h+='<div class="fchips" role="group" aria-label="Filtrer par ligue"><button class="fchip" data-fl="" aria-pressed="'+(FF.f==="")+'">Toutes</button>'+L.map(function(l){return '<button class="fchip" data-fl="'+fe(l)+'" aria-pressed="'+(FF.f===l)+'">'+fe(l)+'</button>'}).join("")+'</div>';
+ h+=src2.length?src2.map(fifaCard).join(""):empty(IMG.empty,FF.tab=="live"?"Aucun match FIFA en direct":"Aucun match à venir","Les matchs virtuels s’enchaînent en continu : la liste se met à jour toute seule.");
+ return h+'<p class="fwarn">Le FIFA virtuel est une simulation : les résultats sont tirés au hasard et aucune analyse ne peut les prédire. Les % sous les cotes sont les probabilités implicites du marché, pas un pronostic. Jouez avec modération (18 ans et plus).</p>'};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ft],[data-fl],.fretry");if(!t)return;
+ if(t.classList.contains("fretry")){FF.s="load";FF.busy=false;draw();return}
+ if(t.dataset.ft){FF.tab=t.dataset.ft;FF.f=""}else FF.f=t.dataset.fl;fifaRedraw()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&fifaOn()&&!FF.busy)fifaLoad()});
 window.addEventListener("hashchange",draw);
 document.getElementById("rf").onclick=function(){var b=this;b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");draw()};
 document.getElementById("th").onclick=function(){var r=document.documentElement,dark=getComputedStyle(r).colorScheme=="dark";r.setAttribute("data-theme",dark?"light":"dark")};
